@@ -1,0 +1,5 @@
+__pycache__/
+.trava
+estado.json
+canal.txt
+*.tmp

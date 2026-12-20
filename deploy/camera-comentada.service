@@ -1,0 +1,10 @@
+[Unit]
+Description=Câmera comentada: edição do dia
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/projetos/camera-comentada
+Environment=PATH=%h/.npm-global/bin:%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/python3 %h/projetos/camera-comentada/diario.py
+TimeoutStartSec=20h
+MemoryMax=16G
