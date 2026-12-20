@@ -19,7 +19,7 @@ Regras da fala (campo `fala`):
 
 Cartões: 2 ou 3. Número ou fato só com fonte que você conferiu (WebSearch) em fonte primária ou reconhecida; contagem
 lida nos quadros leva fonte "contagem mostrada no vídeo original" e tem de estar legível neles. Sem número confiável,
-use cartão com palavra no lugar do número. Cada `ancora` é uma palavra que existe na fala, na ordem, sem acento; a
+use cartão com palavra no lugar do número. Cada `ancora` é uma palavra que existe na fala (NUNCA um número nem palavra de número: a voz é transcrita com algarismos, então ancore na palavra que vem logo depois, como navios ou comércio), na ordem, sem acento; a
 âncora da `pergunta` e a `virada` e a do `cta` também existem na fala, nessa ordem.
 
 Use `data: "{{data}}"`, `lento` cobrindo o vídeo inteiro, textos de tela curtos como no exemplo.

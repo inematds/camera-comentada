@@ -250,7 +250,12 @@ def edicao(so_video=False):
     if not (p / "avatar/avatar.mp4").exists():
         rodar([*py, "avatar", p], cwd=RC, timeout=5 * 3600)
     if not (p / "video.mp4").exists():
-        rodar([*py, "montar", p], cwd=RC)
+        try:
+            rodar([*py, "montar", p], cwd=RC)
+        except Falha as err:  # âncora que a transcrição escreveu diferente (ex.: "14" no lugar de "catorze")
+            if "âncora" not in str(err):
+                raise
+            raise Falha(f"{err} Confira build/palavras.json e troque a âncora no roteiro.yaml; depois rode diario.py") from err
     if not (p / "final.mp4").exists():
         abertura_real(p)
     veredito = revisar(p, "revisor-quadros.md", "revisor-quadros.txt")
