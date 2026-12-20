@@ -194,7 +194,7 @@ def publicar_telegram(p, atual, post, e):
     atual["telegram"] = "tentado"  # se cair no meio, não repete sozinho
     gravar(e)
     out = rodar(cmd, cwd=TG, timeout=1200, saida=True)
-    m = re.search(r"https://t\.me/c/\d+/(\d+)", out.split("(ensaio")[0].split("INEMA.VIP 306")[-1])
+    m = re.search(r"tópico criado: https://t\.me/c/\d+/(\d+)", out)
     if not e.get("topico") and m:
         e["topico"] = int(m.group(1))
     atual["telegram"] = "enviado"
