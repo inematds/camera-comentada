@@ -202,14 +202,13 @@ def publicar_telegram(p, atual, post, e):
 
 
 def avisar(texto):
-    sys.path.insert(0, str(HOME / "projetos/cardshorts"))
+    """pelo avisa-v3.sh: ele manda a mensagem de erro ao bot escolhido no painel (exb, bloco Mensagens de erro).
+    AVISA_SEMPRE: o "no ar" com os links é a entrega; o filtro não pode guardá-lo."""
     try:
-        import cardshorts as cs
-        env = cs.CFG
-        token = cs.env_val(env["telegram_env"], "TELEGRAM_BOT_TOKEN_V3")
-        chat = cs.env_val(env["telegram_env"], "ALLOWED_CHAT_ID") or cs.env_val(env["telegram_chat_env"], "ALLOWED_CHAT_ID")
-        urllib.request.urlopen(f"https://api.telegram.org/bot{token}/sendMessage",
-                               urllib.parse.urlencode({"chat_id": chat, "text": texto[:3500]}).encode(), timeout=30)
+        r = subprocess.run(["bash", str(HOME / "projetos/wifi/scripts/avisa-v3.sh"), texto[:3500]], capture_output=True, text=True, timeout=60,
+                           env={**os.environ, "AVISA_SEMPRE": "1"})
+        if "HTTP 200" not in r.stdout:
+            log("aviso não entregue:", (r.stdout + r.stderr).strip()[-200:])
     except Exception as err:  # o aviso não pode derrubar o resto
         log("não avisei:", type(err).__name__)
 
